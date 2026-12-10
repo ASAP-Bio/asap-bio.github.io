@@ -6,7 +6,68 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/styles.css?v=61553b4319">
+<link rel="stylesheet" href="assets/fresh.css?v=1">
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "65d348fea968478387f8337eee0623a3"}'></script><!-- End Cloudflare Web Analytics -->
+<style>
+.kh .d{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:0}
+.kh .d.multiomics{background:#2E6B3E}.kh .d.phenomics{background:#3E7CB1}.kh .d.nutrition{background:#C8962A}.kh .d.onehealth{background:#7E6BAE}.kh .d.biodiversity{background:#B5543C}
+.kh-nums{display:grid;grid-template-columns:1fr 1fr;gap:30px 24px}
+.kh-search{display:flex;align-items:center;gap:10px;margin-top:28px;max-width:520px;padding:12px 18px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line),0 8px 24px rgba(31,74,43,.08)}
+.kh-search span{color:var(--gold);font-size:18px}
+.kh-search input{flex:1;border:0;outline:0;font:inherit;font-size:15px;background:transparent}
+.kh-paths{display:grid;grid-template-columns:1fr;gap:44px;margin-top:10px}
+.kh-paths h3{font-size:18px;color:var(--greendk);margin:0 0 6px}
+.kh-path{list-style:none;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:16px;margin:16px 0 0;padding:0;position:relative;counter-reset:p}
+.kh-path:before{content:"";position:absolute;left:12px;right:12px;top:12px;height:2px;background:linear-gradient(90deg,var(--green),var(--gold))}
+.kh-path li{position:relative;counter-increment:p}
+.kh-path li:before{content:counter(p);display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--band);box-shadow:inset 0 0 0 2px var(--green);color:var(--green);font-size:12px;font-weight:bold;position:relative;margin-bottom:12px}
+.kh-path a{display:block;color:inherit}
+.kh-path a:hover{text-decoration:none}.kh-path a:hover b{color:var(--green)}
+.kh-path b{display:block;font-size:14px;color:var(--greendk);line-height:1.35}
+.kh-path span{display:block;font-size:12.5px;color:var(--grey);margin-top:4px}
+.kh-filters{display:flex;flex-direction:column;gap:12px;margin-bottom:26px}
+.kh-chips{display:flex;flex-wrap:wrap;gap:8px}
+.kh-chips button{font:inherit;font-size:13.5px;border:0;background:#fff;color:var(--greendk);padding:8px 16px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;transition:.15s}
+.kh-chips.sm button{font-size:12.5px;padding:6px 13px}
+.kh-chips button:hover{box-shadow:inset 0 0 0 1px var(--green)}
+.kh-chips button.on{background:var(--greendk);color:#fff;box-shadow:none}
+.kh-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 34px}
+.kh-tile{display:block;color:inherit;padding:20px 0 22px;border-top:1px solid var(--line);transition:.2s}
+.kh-tile:hover{text-decoration:none}
+.kh-tile:hover h3{color:var(--green)}
+.kh-tile h3{font-size:17px;line-height:1.35;color:var(--greendk);margin:8px 0 8px;transition:.15s}
+.kh-tile p{font-size:13.5px;color:var(--grey);margin:0 0 8px;line-height:1.6}
+.kh-tile small{font-size:12px;color:#7b867d}
+.kh-tile.fao h3{font-size:15.5px}
+.kh-meta{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--gold);font-weight:bold}
+.kh-ext{color:var(--gold);font-size:13px}
+.kh-tile[hidden],.kh-pl[hidden]{display:none}
+.kh-empty{color:var(--grey);font-size:14px;margin-top:20px}
+.kh-pls{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.kh-pl h3{font-size:22px;color:var(--greendk);margin:8px 0 4px}
+.kh-pl>small{display:block;font-size:13px;color:var(--grey);margin-bottom:16px}
+.kh-plrows a{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:baseline;padding:11px 0;border-top:1px solid #d3ddd1;color:var(--greendk);font-size:14.5px}
+.kh-plrows a:last-child{border-bottom:1px solid #d3ddd1}
+.kh-plrows a:after{content:"\2192";color:var(--gold);opacity:0;transition:.15s}
+.kh-plrows a:hover{text-decoration:none;color:var(--green)}.kh-plrows a:hover:after{opacity:1}
+.kh-plrows b{font-size:12px;color:var(--gold)}
+.kh-plrows a.hit{background:linear-gradient(90deg,rgba(200,150,42,.16),transparent)}
+.kh-tabs{display:flex;flex-wrap:wrap;gap:6px 22px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.kh-tabs button{font:inherit;font-size:13.5px;background:none;border:0;padding:10px 0;color:var(--grey);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.kh-tabs button.on{color:var(--greendk);font-weight:bold;border-bottom-color:var(--gold)}
+.kh-tabs em{font-style:normal;font-size:11px;color:var(--gold);margin-left:3px}
+.kh-lib{list-style:none;margin:0;padding:0}
+.kh-lib li{padding:13px 0;border-bottom:1px solid var(--line)}
+.kh-lib a{font-weight:bold;font-size:14.5px}
+.kh-lib p{font-size:13px;color:var(--grey);margin:4px 0 0;line-height:1.6}
+.rl-salv{display:inline-block;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;color:#8a6a24;background:#f5eedc;border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:1px}
+@media(max-width:860px){
+ .kh-nums{grid-template-columns:1fr 1fr}
+ .kh-path{grid-template-columns:1fr;gap:12px}.kh-path:before{left:12px;right:auto;top:0;bottom:0;width:2px;height:auto}
+ .kh-path li{display:grid;grid-template-columns:26px 1fr;gap:12px}.kh-path li:before{margin:0}
+ .kh-grid{grid-template-columns:1fr}.kh-pls{grid-template-columns:1fr;gap:40px}
+}
+</style>
 </head><body>
 <header class="nav"><div class="wrap">
   <a class="brand" href="index.html"><img src="assets/emblem.png" alt="ASAP-Bio logo">
@@ -15,370 +76,56 @@
   <nav class="links" id="lk"><a href="index.html" class="">Home</a><a href="about.html" class="">About</a><a href="partners.html" class="">Partners</a><a href="collaborators.html" class="">Collaborators</a><a href="themes.html" class="">Themes</a><a href="knowledge.html" class="active">Knowledge Hub</a><a href="scholarships.html" class="">Scholarships</a><a href="erasmus.html" class="">Erasmus+</a><a href="news.html" class="">News</a><a href="faces-of-asap-bio.html" class="">Faces of ASAP-Bio</a><a href="contact.html" class="">Contact</a></nav>
 </div></header><div class="pagehdr"><div class="wrap"><div class="khhead">
   <span class="khicon"><img src="knowledge-hub-icon.svg" alt="" width="120" height="120"></span>
-  <div class="khtitle">
-    <h1>Knowledge Hub</h1>
-    <p>An open-access digital platform for sharing lectures, teaching materials and resources across the five ISAPS themes, co-created by the partners and open to all.</p>
-  </div>
-  <div class="qa" id="qa">
-    <button class="qa-btn" id="qa-btn" aria-expanded="false" aria-controls="qa-menu">
-      <span class="qa-lbl">Quick access</span><span class="qa-chev">&#9662;</span>
-    </button>
-    <div class="qa-menu" id="qa-menu" role="menu" hidden>
-      <a href="course-ai-animal-breeding.html" role="menuitem">AI &amp; Computer Vision in Animal Breeding</a>
-      <a href="course-ai-genomics-breeding.html" role="menuitem">AI-Driven Variant Discovery &amp; Genomic Prediction</a>
-      <a href="course-animal-reproduction-biotech.html" role="menuitem">Animal Reproduction and Reproductive Biotechnology</a>
-      <a href="course-applied-animal-breeding.html" role="menuitem">Applied Animal Breeding</a>
-      <a href="course-breeding-genetics.html" role="menuitem">Breeding and Genetics</a>
-      <a href="course-genomic-selection-breeding.html" role="menuitem">Breeding programs with Genomic selection</a>
-      <a href="lec-mg-dna-markers.html" role="menuitem">DNA, genes, genomes and markers</a>
-      <a href="course-foundations-animal-genetics.html" role="menuitem">Foundations of Animal Genetics</a>
-      <a href="lec-mg-gwas.html" role="menuitem">Genome-wide association studies</a>
-      <a href="lec-mg-admixture.html" role="menuitem">Genomic admixture</a>
-      <a href="lec-mg-roh.html" role="menuitem">Genomic inbreeding and runs of homozygosity</a>
-      <a href="lec-mg-maps.html" role="menuitem">Genomic maps and recombination</a>
-      <a href="lec-mg-genomic-selection.html" role="menuitem">Genomic selection</a>
-      <a href="genomics-bootcamp.html" role="menuitem">Genomics Boot Camp</a>
-      <a href="https://psoerensen.github.io/qgteach/genomics-systems-bioinfo/" target="_blank" rel="noopener" role="menuitem">Genomics, Systems Biology &amp; Bioinformatics<span class="qa-ext" title="Opens an external site">&#8599;</span></a>
-      <a href="lec-mg-haplotypes.html" role="menuitem">Haplotypes and imputation</a>
-      <a href="lec-mg-ld.html" role="menuitem">Linkage disequilibrium</a>
-      <a href="lec-qg-multivariate.html" role="menuitem">Multivariate analysis</a>
-      <a href="lec-qg-probability.html" role="menuitem">Probability and expectations</a>
-      <a href="https://psoerensen.github.io/qgteach/quant-genetics/" target="_blank" rel="noopener" role="menuitem">Quantitative &amp; Population Genetics<span class="qa-ext" title="Opens an external site">&#8599;</span></a>
-      <a href="https://psoerensen.github.io/quantitative-genetics/" target="_blank" rel="noopener" role="menuitem">Quantitative Genetics<span class="qa-ext" title="Opens an external site">&#8599;</span></a>
-      <a href="lec-qg-traits.html" role="menuitem">Quantitative traits and distributions</a>
-      <a href="lec-qg-drift.html" role="menuitem">Random genetic drift</a>
-      <a href="lec-qg-relationship.html" role="menuitem">Relationship and inbreeding</a>
-      <a href="lec-qg-selection.html" role="menuitem">Selection</a>
-      <a href="lec-mg-selection-signatures.html" role="menuitem">Selection signatures</a>
-      <a href="lec-mg-snp-chips.html" role="menuitem">SNP chips</a>
-      <a href="lec-qg-one-locus.html" role="menuitem">The one-locus model</a>
-    </div>
-  </div>
+  <div class="khtitle"><h1>Knowledge Hub</h1>
+  <p>Open lectures, courses and reading for the five ISAPS themes, built by the partners and free for anyone to use.</p></div>
 </div></div></div>
-<script>
-(function(){
-  var r=document.getElementById("qa"); if(!r) return;
-  var b=document.getElementById("qa-btn"), m=document.getElementById("qa-menu");
-  function o(v){ m.hidden=!v; b.setAttribute("aria-expanded",v?"true":"false"); r.classList.toggle("is-open",v); }
-  b.addEventListener("click",function(e){ e.stopPropagation(); o(m.hidden); });
-  document.addEventListener("click",function(e){ if(!r.contains(e.target)) o(false); });
-  document.addEventListener("keydown",function(e){ if(e.key==="Escape"){ o(false); b.focus(); } });
-})();
-</script>
-
-<section class="alt"><div class="wrap">
-  <h2>Browse by theme</h2>
-  <p class="lead">Select a theme to expand it, then open the sections inside.</p>
-  <div style="margin-top:18px"><details class="theme" id="t-multiomics">
-  <summary><span class="thn">1</span><span class="tht">Multi-omics</span><span class="chev">▾</span></summary>
-  <div class="theme-body">
-    <p class="tdesc">Genomics, statistical genetics, transcriptomics, proteomics, metabolomics, microbiomics, and bioinformatics pipelines for livestock.</p>
-    <details class="lecseries">
-      <summary><span class="cg-ic">&#129516;</span><span class="cg-tx"><strong>Molecular Genomics lecture series</strong><span class="cg-desc">Ten lectures taking genomic data from the SNP chip to genomic selection, with derivations, worked examples and exercises. Adapted from the Introduction to Genomics series by Gabor Meszaros, whose recording accompanies each lecture.</span></span><span class="cg-n">10 lectures</span><span class="chev">&#9662;</span></summary>
-      <div class="lecbody">
-        <a class="leccard" href="lec-mg-dna-markers.html"><span class="lecn">1</span><span class="lect"><strong>DNA, genes, genomes and markers</strong><span>The structure of DNA and what it had to explain, genes and genomes, the omics layers, and why molecular markers work as proxies for genes.</span></span><span class="lecgo">&#8594;</span></a>
-        <a class="leccard" href="lec-mg-snp-chips.html"><span class="lecn">2</span><span class="lect"><strong>SNP chips</strong><span>How genotypes are produced: the BeadArray, single base extension, cluster plots and calling, allele coding, chip densities and ascertainment bias.</span></span><span class="lecgo">&#8594;</span></a>
-        <a class="leccard" href="lec-mg-maps.html"><span class="lecn">3</span><span class="lect"><strong>Genomic maps and recombination</strong><span>Physical distance in base pairs against genetic distance in Morgans, the one centiMorgan per megabase rule, crossing over and the odd-number rule.</span></span><span class="lecgo">&#8594;</span></a>
-        <a class="leccard" href="lec-mg-haplotypes.html"><span class="lecn">4</span><span class="lect"><strong>Haplotypes and imputation</strong><span>Why unphased genotypes are ambiguous, how phasing resolves them, and how low-density genotypes are imputed up to high density.</span></span><span class="lecgo">&#8594;</span></a>
-        <a class="leccard" href="lec-mg-ld.html"><span class="lecn">5</span><span class="lect"><strong>Linkage disequilibrium</strong><span>The disequilibrium coefficient D, the scaled measure D-prime, LD as a squared correlation, decay with distance and the link to effective population size.</span></span><span class="lecgo">&#8594;</span></a>
-        <a class="leccard" href="lec-mg-gwas.html"><span class="lecn">6</span><span class="lect"><strong>Genome-wide association studies</strong><span>Single-marker regression, the multiple testing problem, Bonferroni and false discovery rate, and confounding by population structure.</span></span><span class="lecgo">&#8594;</span></a>
-        <a class="leccard" href="lec-mg-admixture.html"><span class="lecn">7</span><span class="lect"><strong>Genomic admixture</strong><span>Estimating ancestry proportions from SNP data, validating against pedigree, and building cheap ancestry informative marker panels with F-ST.</span></span><span class="lecgo">&#8594;</span></a>
-        <a class="leccard" href="lec-mg-selection-signatures.html"><span class="lecn">8</span><span class="lect"><strong>Selection signatures</strong><span>Genetic hitchhiking, hard and soft sweeps, within- and between-population detection, and why demography and recombination rate mimic selection.</span></span><span class="lecgo">&#8594;</span></a>
-        <a class="leccard" href="lec-mg-roh.html"><span class="lecn">9</span><span class="lect"><strong>Genomic inbreeding and runs of homozygosity</strong><span>Identity by descent against identity by state, F-ROH, segment length as a clock for time to common ancestor, ROH islands and homozygosity mapping.</span></span><span class="lecgo">&#8594;</span></a>
-        <a class="leccard" href="lec-mg-genomic-selection.html"><span class="lecn">10</span><span class="lect"><strong>Genomic selection</strong><span>Why marker assisted selection failed, using all markers without significance testing, genetic gain and generation interval, GBLUP and single-step evaluation.</span></span><span class="lecgo">&#8594;</span></a>
-      </div>
-    </details>
-    <div class="coursefeat">
-      <span class="tagc">Featured course</span>
-      <h4>AI-Driven Variant Discovery &amp; Genomic Prediction</h4>
-      <p>A self-paced course on how AI finds impactful DNA variants, from sequence conservation to protein language models, and uses them to sharpen genomic prediction and guide genome editing.</p>
-      <p class="cmeta">★ Self-paced &middot; 🎓 MSc / advanced</p>
-      <a class="btn green" href="course-ai-genomics-breeding.html">Start the course &#8594;</a>
-    </div>
-    <div class="coursefeat">
-      <span class="tagc">Featured course</span>
-      <h4>Genomics, Systems Biology &amp; Bioinformatics</h4>
-      <p>Molecular data integration and computational modeling: sequencing and omics technologies, GWAS and fine-mapping, multi-omics and eQTL, gene networks, and high-dimensional methods in R. By Peter Sørensen (Aarhus University).</p>
-      <p class="cmeta">★ Self-paced · 🎓 MSc / advanced · 🔗 External site</p>
-      <a class="btn green" href="https://psoerensen.github.io/qgteach/genomics-systems-bioinfo/" target="_blank" rel="noopener">Start the course &#8594;</a>
-    </div>
-    <details class="sub">
-      <summary>📚 Reading list &amp; key resources</summary>
-      <div class="subbody">
-        <ul class="rlist">
-        <li><a href="https://genomicsbootcamp.github.io/book/" target="_blank" rel="noopener">Genomics Boot Camp, the book</a><p>Gabor Meszaros' open-access companion to the practical track: SNP file handling, PLINK, quality control and population structure, worked end to end.</p></li>
-        <li><a href="https://www.youtube.com/@GenomicsBootCamp" target="_blank" rel="noopener">Genomics Boot Camp on YouTube</a><p>Video walkthroughs for every chapter of the book, plus the ten-part Introduction to Genomics theory series used in our Molecular Genomics course.</p></li>
-        <li><a href="https://www.cog-genomics.org/plink/" target="_blank" rel="noopener">PLINK 1.9</a><p>The standard toolset for whole-genome SNP analysis. Documentation doubles as a reference for file formats and quality-control conventions.</p></li>
-        <li><a href="https://darwin.eeb.uconn.edu/uncommon-ground/eeb348/" target="_blank" rel="noopener">Lecture notes in population genetics (Holsinger)</a> <span class="rl-salv" title="Rescued from the ABG-Hub link collection">salvaged</span><p>Kent Holsinger's full course notes, from Hardy-Weinberg through coalescent theory. Open access, regularly revised, mathematically careful.</p></li>
-        <li><a href="https://cooplab.github.io/popgen-notes/" target="_blank" rel="noopener">Population genetics notes (Coop lab)</a><p>Graham Coop's open notes, strong on drift, selection and the coalescent, with the derivations written out rather than asserted.</p></li>
-        <li><a href="https://www.animalgenome.org/cgi-bin/QTLdb/index" target="_blank" rel="noopener">Animal QTLdb</a> <span class="rl-salv" title="Rescued from the ABG-Hub link collection">salvaged</span><p>Curated database of QTL and association results across livestock species. The first place to check whether a GWAS signal has been reported before.</p></li>
-        <li><a href="https://www.ensembl.org/" target="_blank" rel="noopener">Ensembl</a><p>Genome browser and annotation for all the major livestock species. Needed for turning a genomic position into a gene.</p></li>
-        <li><a href="https://www.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">NCBI</a><p>Sequence archives, PubMed and the reference assemblies underlying most of the above.</p></li>
-        <li><a href="https://link.springer.com/journal/12711" target="_blank" rel="noopener">Genetics Selection Evolution</a> <span class="rl-salv" title="Rescued from the ABG-Hub link collection">salvaged</span><p>Fully open-access journal, the main venue for quantitative and genomic methods in animal breeding.</p></li>
-        <li><a href="https://archive.org/details/classicpapersing00pete" target="_blank" rel="noopener">Classic papers in genetics</a> <span class="rl-salv" title="Rescued from the ABG-Hub link collection">salvaged</span><p>Peters' anthology of the founding papers, freely readable. Useful for seeing how the arguments were originally made.</p></li>
-        </ul>
-        <p class="rlnote">Entries marked <span class="rl-salv">salvaged</span> were rescued from the <strong>ABG-Hub</strong>, an animal breeding and genetics link collection maintained by Gabor Meszaros until it went offline. Dead links have been removed and relocated resources traced to their current addresses. All links were verified before publication; tell us if one breaks.</p>
-      </div>
-    </details>
-    <details class="sub">
-      <summary>📊 Teaching materials &amp; slides</summary>
-      <div class="subbody"><p class="soon">Lecture slide decks, regional case studies and downloadable teaching materials co-developed by the partners will be shared here under an open-access licence.</p></div>
-    </details>
-  </div>
-</details>
-<details class="theme" id="t-phenomics">
-  <summary><span class="thn">2</span><span class="tht">Digitalization and phenomics</span><span class="chev">▾</span></summary>
-  <div class="theme-body">
-    <p class="tdesc">Precision livestock farming, sensor technologies, and AI and machine-learning applications in animal production systems.</p>
-    <div class="coursefeat">
-      <span class="tagc">Featured course</span>
-      <h4>AI &amp; Computer Vision in Animal Breeding</h4>
-      <p>A self-paced short course: big data, machine learning, image processing, deep learning and high-throughput phenotyping, with two hands-on Python labs.</p>
-      <p class="cmeta">★ Self-paced &middot; 🎓 MSc level &middot; 🧪 2 labs</p>
-      <a class="btn green" href="course-ai-animal-breeding.html">Start the course &#8594;</a>
-    </div>
-    <details class="sub">
-      <summary>📚 Reading list &amp; key resources</summary>
-      <div class="subbody">
-        <ul class="rlist">
-        <li><a href="https://hastie.su.domains/ElemStatLearn/" target="_blank" rel="noopener">The Elements of Statistical Learning</a> <span class="rl-salv" title="Rescued from the ABG-Hub link collection">salvaged</span><p>Hastie, Tibshirani and Friedman, free from the authors. The reference text behind most machine-learning methods now used on phenotype data.</p></li>
-        <li><a href="https://r4ds.hadley.nz/" target="_blank" rel="noopener">R for Data Science</a><p>Free online book covering the data-wrangling and visualisation workflow that precedes any modelling.</p></li>
-        <li><a href="https://adv-r.hadley.nz/" target="_blank" rel="noopener">Advanced R</a><p>For the point where scripts become tools: functions, environments, performance and debugging.</p></li>
-        <li><a href="https://xcelab.net/rm/" target="_blank" rel="noopener">Statistical Rethinking</a><p>McElreath's course and lecture videos. A readable route into Bayesian modelling for people who learned statistics as recipes.</p></li>
-        <li><a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/" target="_blank" rel="noopener">MIT OpenCourseWare, Linear Algebra 18.06</a> <span class="rl-salv" title="Rescued from the ABG-Hub link collection">salvaged</span><p>Strang's full lecture course. Nearly every method in genomic prediction and phenomics is linear algebra underneath.</p></li>
-        <li><a href="http://numerical.recipes/" target="_blank" rel="noopener">Numerical Recipes</a> <span class="rl-salv" title="Rescued from the ABG-Hub link collection">salvaged</span><p>Reference for the numerical methods that sit under statistical software, useful when an algorithm misbehaves.</p></li>
-        <li><a href="https://videolectures.net/" target="_blank" rel="noopener">VideoLectures.NET</a> <span class="rl-salv" title="Rescued from the ABG-Hub link collection">salvaged</span><p>Archive of recorded conference and summer-school lectures in machine learning and statistics.</p></li>
-        </ul>
-        <p class="rlnote">Entries marked <span class="rl-salv">salvaged</span> were rescued from the <strong>ABG-Hub</strong>, an animal breeding and genetics link collection maintained by Gabor Meszaros until it went offline. Dead links have been removed and relocated resources traced to their current addresses. All links were verified before publication; tell us if one breaks.</p>
-      </div>
-    </details>
-    <details class="sub">
-      <summary>📊 Teaching materials &amp; slides</summary>
-      <div class="subbody"><p class="soon">Lecture slide decks, regional case studies and downloadable teaching materials co-developed by the partners will be shared here under an open-access licence.</p></div>
-    </details>
-  </div>
-</details>
-<details class="theme" id="t-nutrition">
-  <summary><span class="thn">3</span><span class="tht">Nutrition and feed systems</span><span class="chev">▾</span></summary>
-  <div class="theme-body">
-    <p class="tdesc">Sustainable, climate-smart feeding strategies and feed efficiency adapted to East African production environments.</p>
-    <div class="faorec">
-      <h4>🎓 Recommended FAO e-learning Academy courses</h4>
-      <p class="faorec-intro">Free, certified courses selected together with the FAO e-learning Academy team to complement this theme. Open access via the Academy.</p>
-      <div class="faorec-item">
-        <a href="https://elearning.fao.org/course/view.php?id=437" target="_blank" rel="noopener"><strong>Climate-smart livestock production</strong></a> <span class="faorec-tag">Introductory</span>
-        <p class="faorec-blurb">A broad introduction to sustainable, climate-smart livestock systems and adaptation and mitigation along the supply chain.</p>
-      </div>
-      <div class="faorec-item">
-        <a href="https://elearning.fao.org/course/view.php?id=1479" target="_blank" rel="noopener"><strong>The role of livestock in circular bioeconomy systems</strong></a>
-        <p class="faorec-blurb">Introduces circularity, resource efficiency and environmental sustainability in animal production; a cross-cutting topic for MSc students and researchers.</p>
-      </div>
-    </div>
-    <details class="sub">
-      <summary>📚 Reading list &amp; key resources</summary>
-      <div class="subbody">
-        <ul class="rlist">
-        <li><a href="https://www.feedipedia.org/" target="_blank" rel="noopener">Feedipedia</a><p>Encyclopaedia of feed materials with composition and nutritive values, maintained by INRAE, CIRAD, AFZ and FAO. Strong coverage of tropical feeds.</p></li>
-        <li><a href="https://www.fao.org/4/x6939e/x6939e00.htm" target="_blank" rel="noopener">Tropical Feeds (FAO)</a><p>FAO's reference on feeds and feeding in tropical systems, relevant to East African production environments.</p></li>
-        <li><a href="https://www.fao.org/gleam/en/" target="_blank" rel="noopener">GLEAM, Global Livestock Environmental Assessment Model</a><p>FAO's model and data for emissions and resource use in livestock supply chains.</p></li>
-        <li><a href="https://www.fao.org/partnerships/leap/en/" target="_blank" rel="noopener">Livestock Environmental Assessment and Performance (LEAP)</a><p>Agreed methods for measuring the environmental performance of livestock systems, including feed.</p></li>
-        <li><a href="https://www.lrrd.org/" target="_blank" rel="noopener">Livestock Research for Rural Development</a><p>Open-access journal focused on smallholder and tropical systems, with a long record of East African feeding studies.</p></li>
-        <li><a href="https://cgspace.cgiar.org/" target="_blank" rel="noopener">CGSpace</a><p>CGIAR's open repository. Large volume of ILRI feed and forage research, much of it region-specific.</p></li>
-        </ul>
-        <p class="rlnote">Entries marked <span class="rl-salv">salvaged</span> were rescued from the <strong>ABG-Hub</strong>, an animal breeding and genetics link collection maintained by Gabor Meszaros until it went offline. Dead links have been removed and relocated resources traced to their current addresses. All links were verified before publication; tell us if one breaks.</p>
-      </div>
-    </details>
-    <details class="sub">
-      <summary>📊 Teaching materials &amp; slides</summary>
-      <div class="subbody"><p class="soon">Lecture slide decks, regional case studies and downloadable teaching materials co-developed by the partners will be shared here under an open-access licence.</p></div>
-    </details>
-  </div>
-</details>
-<details class="theme" id="t-onehealth">
-  <summary><span class="thn">4</span><span class="tht">One Health</span><span class="chev">▾</span></summary>
-  <div class="theme-body">
-    <p class="tdesc">The interface of animal, human and environmental health within the ISAPS curriculum.</p>
-    <div class="faorec">
-      <h4>🎓 Recommended FAO e-learning Academy courses</h4>
-      <p class="faorec-intro">Free, certified courses selected together with the FAO e-learning Academy team to complement this theme. Open access via the Academy.</p>
-      <div class="faorec-item">
-        <a href="https://elearning.fao.org/course/view.php?id=783" target="_blank" rel="noopener"><strong>Understanding antimicrobial resistance in food and agriculture</strong></a> <span class="faorec-tag">Flagship</span>
-        <p class="faorec-blurb">Flagship One Health course on AMR, a major priority across animal production, veterinary science and public health. Suitable for virtually all students.</p>
-      </div>
-      <div class="faorec-item">
-        <a href="https://elearning.fao.org/course/view.php?id=1131" target="_blank" rel="noopener"><strong>Raising awareness on the responsible use of antibiotics in livestock</strong></a>
-        <p class="faorec-blurb">A practical, livestock-focused companion to the AMR course, useful for veterinary and animal-science students.</p>
-      </div>
-      <div class="faorec-item">
-        <a href="https://elearning.fao.org/course/view.php?id=1266" target="_blank" rel="noopener"><strong>FAO Progressive Management Pathway for Antimicrobial Resistance</strong></a> <span class="faorec-tag">Advanced</span>
-        <p class="faorec-blurb">More specialised and policy-oriented; well suited to graduate students and professionals working on national AMR strategies.</p>
-      </div>
-      <div class="faorec-item">
-        <a href="https://elearning.fao.org/course/view.php?id=902" target="_blank" rel="noopener"><strong>Introduction to Foot-and-Mouth Disease</strong></a> <span class="faorec-tag">Optional</span>
-        <p class="faorec-blurb">An optional, more disease-specific technical course for those wanting depth on a major transboundary animal disease.</p>
-      </div>
-    </div>
-    <details class="sub">
-      <summary>📚 Reading list &amp; key resources</summary>
-      <div class="subbody">
-        <ul class="rlist">
-        <li><a href="https://www.who.int/health-topics/one-health" target="_blank" rel="noopener">WHO One Health</a><p>The framing definition and WHO's position on animal, human and environmental health as one system.</p></li>
-        <li><a href="https://www.fao.org/one-health/en" target="_blank" rel="noopener">FAO One Health</a><p>FAO's programme pages, with the agriculture and food-systems side of One Health.</p></li>
-        <li><a href="https://www.woah.org/en/home/" target="_blank" rel="noopener">WOAH, World Organisation for Animal Health</a><p>Standards, disease notification and the terrestrial animal health code.</p></li>
-        <li><a href="https://openknowledge.fao.org/handle/20.500.14283/cc2289en" target="_blank" rel="noopener">One Health Joint Plan of Action</a><p>The Quadripartite plan agreed by FAO, WHO, WOAH and UNEP. The current reference document for what One Health means operationally.</p></li>
-        <li><a href="https://www.fao.org/antimicrobial-resistance/en/" target="_blank" rel="noopener">FAO antimicrobial resistance</a><p>AMR guidance and surveillance material for the food and agriculture sector.</p></li>
-        <li><a href="https://animalhealthmetrics.org/" target="_blank" rel="noopener">Global Burden of Animal Diseases</a><p>Effort to quantify the burden of animal disease in the way GBD did for human health. Useful for prioritisation arguments.</p></li>
-        <li><a href="https://omia.org/" target="_blank" rel="noopener">Online Mendelian Inheritance in Animals</a> <span class="rl-salv" title="Rescued from the ABG-Hub link collection">salvaged</span><p>Catalogue of inherited disorders and traits across animal species, with the causal variants where known.</p></li>
-        </ul>
-        <p class="rlnote">Entries marked <span class="rl-salv">salvaged</span> were rescued from the <strong>ABG-Hub</strong>, an animal breeding and genetics link collection maintained by Gabor Meszaros until it went offline. Dead links have been removed and relocated resources traced to their current addresses. All links were verified before publication; tell us if one breaks.</p>
-      </div>
-    </details>
-    <details class="sub">
-      <summary>📊 Teaching materials &amp; slides</summary>
-      <div class="subbody"><p class="soon">Lecture slide decks, regional case studies and downloadable teaching materials co-developed by the partners will be shared here under an open-access licence.</p></div>
-    </details>
-  </div>
-</details>
-<details class="theme" id="t-biodiversity">
-  <summary><span class="thn">5</span><span class="tht">Biodiversity and Breeding programs</span><span class="chev">▾</span></summary>
-  <div class="theme-body">
-    <p class="tdesc">Biodiversity, breeding programmes, climate resilience, value chains, socio-economics and greenhouse-gas mitigation.</p>
-
-    <p class="cg-intro">The courses in this theme are shelved in three groups. Open a group to see its courses.</p>
-    <details class="coursegroup" id="g-foundations">
-      <summary><span class="cg-ic">🧬</span><span class="cg-tx"><strong>Genetics foundations</strong><span class="cg-desc">How inheritance and genetic variation work, the starting point of the breeding track.</span></span><span class="cg-n">3 courses &middot; 7 lectures</span><span class="chev">▾</span></summary>
-      <div class="cg-body">
-    <details class="lecseries" open>
-      <summary><span class="cg-ic">&#127891;</span><span class="cg-tx"><strong>Quantitative Genetics lecture series</strong><span class="cg-desc">Seven detailed lectures with derivations and worked exercises, by Grum Gebreyesus. Not self-paced courses: these are the lecture chapters themselves.</span></span><span class="cg-n">7 lectures</span><span class="chev">&#9662;</span></summary>
-      <div class="lecbody">
-        <a class="leccard" href="lec-qg-traits.html"><span class="lecn">1</span><span class="lect"><strong>Quantitative traits and distributions</strong><span>Why quantitative traits need their own theory: discrete versus metric traits, the many-locus model, the Central Limit Theorem and the infinitesimal model.</span></span><span class="lecgo">&#8594;</span></a>
-        <a class="leccard" href="lec-qg-probability.html"><span class="lecn">2</span><span class="lect"><strong>Probability and expectations</strong><span>Outcomes and events, conditional probability, distributions, expectations, variance, covariance, correlation and regression, with the full calculus of means and variances.</span></span><span class="lecgo">&#8594;</span></a>
-        <a class="leccard" href="lec-qg-one-locus.html"><span class="lecn">3</span><span class="lect"><strong>The one-locus model</strong><span>Hardy-Weinberg proportions, genotypic values, the average effect of an allele, breeding value and dominance deviation, and the additive and dominance variances.</span></span><span class="lecgo">&#8594;</span></a>
-        <a class="leccard" href="lec-qg-relationship.html"><span class="lecn">4</span><span class="lect"><strong>Relationship and inbreeding</strong><span>Identity by descent, coancestry, covariance among relatives, Mendelian sampling, Wright's path method, inbreeding depression, the A matrix and assortative mating.</span></span><span class="lecgo">&#8594;</span></a>
-        <a class="leccard" href="lec-qg-drift.html"><span class="lecn">5</span><span class="lect"><strong>Random genetic drift</strong><span>The Fisher-Wright model, a full derivation of the drift coefficient, effective population size, Wright's F-statistics, heterosis, and balancing gain against diversity.</span></span><span class="lecgo">&#8594;</span></a>
-        <a class="leccard" href="lec-qg-selection.html"><span class="lecn">6</span><span class="lect"><strong>Selection</strong><span>From fitness at one locus to the breeder's equation, Fisher's Fundamental Theorem, truncation selection, correlated response, selection experiments and hitchhiking.</span></span><span class="lecgo">&#8594;</span></a>
-        <a class="leccard" href="lec-qg-multivariate.html"><span class="lecn">7</span><span class="lect"><strong>Multivariate analysis</strong><span>The multivariate normal distribution, conditional prediction of genetic values, the two-trait model, decomposing the phenotypic correlation, and genotype-environment interaction.</span></span><span class="lecgo">&#8594;</span></a>
-      </div>
-    </details>
-
-<div class="coursefeat">
-      <span class="tagc">Foundational course</span>
-      <h4>Foundations of Animal Genetics</h4>
-      <p>The entry point to the breeding track: cells and chromosomes, mitosis and meiosis, Mendelian inheritance, gene interactions and epistasis. Developed from the materials of Hulunim Gatew Tariku (Debre Berhan University).</p>
-      <p class="cmeta">★ Self-paced · 🎓 BSc / early MSc · 🧬 Foundational</p>
-      <a class="btn green" href="course-foundations-animal-genetics.html">Start the course →</a>
-    </div>
-    <div class="coursefeat">
-      <span class="tagc">Featured course</span>
-      <h4>Quantitative Genetics</h4>
-      <p>Means and variances, additive and dominance components, heritability and response to selection, with R material. A separate course from Quantitative &amp; Population Genetics below. By Peter S&oslash;rensen (Aarhus University).</p>
-      <p class="cmeta">&#9733; Self-paced &middot; &#127891; MSc / advanced &middot; &#128279; External site</p>
-      <a class="btn green" href="https://psoerensen.github.io/quantitative-genetics/" target="_blank" rel="noopener">Start the course &#8594;</a>
-    </div>
-    <div class="coursefeat">
-      <span class="tagc">Featured course</span>
-      <h4>Quantitative &amp; Population Genetics</h4>
-      <p>Foundations of genetic variation and quantitative trait analysis: Hardy–Weinberg, drift, selection, linkage disequilibrium, heritability and the breeder's equation, with R tutorials. By Peter Sørensen (Aarhus University).</p>
-      <p class="cmeta">★ Self-paced · 🎓 MSc / advanced · 🔗 External site</p>
-      <a class="btn green" href="https://psoerensen.github.io/qgteach/quant-genetics/" target="_blank" rel="noopener">Start the course →</a>
-    </div>
-      </div>
-    </details>
-    <details class="coursegroup" id="g-selection">
-      <summary><span class="cg-ic">📈</span><span class="cg-tx"><strong>Selection &amp; breeding programmes</strong><span class="cg-desc">Turning genetic variation into genetic gain through selection, BLUP and genomic prediction.</span></span><span class="cg-n">3 courses</span><span class="chev">▾</span></summary>
-      <div class="cg-body">
-<div class="coursefeat">
-      <span class="tagc">Foundational course</span>
-      <h4>Applied Animal Breeding</h4>
-      <p>The breeder&rsquo;s toolkit: traits and variation, heritability and repeatability, the breeder&rsquo;s equation, breeding-value estimation and BLUP, and mating systems including inbreeding, with worked examples. From the materials of Hulunim Gatew Tariku (Debre Berhan University).</p>
-      <p class="cmeta">★ Self-paced · 🎓 MSc level · 🧮 Worked examples</p>
-      <a class="btn green" href="course-applied-animal-breeding.html">Start the course →</a>
-    </div>
-    <div class="coursefeat">
-      <span class="tagc">Featured course</span>
-      <h4>Breeding and Genetics</h4>
-      <p>The quantitative-genetics foundations of breeding: heritability, breeding values (BLUP) and genomic prediction (GBLUP), with hands-on R practicals. By Peter Sørensen (Aarhus University, CC0).</p>
-      <p class="cmeta">★ Self-paced · 🎓 MSc / advanced · 📊 R</p>
-      <a class="btn green" href="course-breeding-genetics.html">Start the course →</a>
-    </div>
-    <div class="coursefeat">
-      <span class="tagc">Featured course</span>
-      <h4>Breeding programs with Genomic selection</h4>
-      <p>A self-paced course on genomic selection: SNP chips, genomic breeding values, the accuracy equation, breeding-program design and managing genetic diversity.</p>
-      <p class="cmeta">★ Self-paced · 🎓 MSc / advanced</p>
-      <a class="btn green" href="course-genomic-selection-breeding.html">Start the course →</a>
-    </div>
-      </div>
-    </details>
-    <details class="coursegroup" id="g-repro">
-      <summary><span class="cg-ic">🧫</span><span class="cg-tx"><strong>Reproductive technologies</strong><span class="cg-desc">How superior genetics are multiplied and delivered to the herd.</span></span><span class="cg-n">1 course</span><span class="chev">▾</span></summary>
-      <div class="cg-body">
-<div class="coursefeat">
-      <span class="tagc">Foundational course</span>
-      <h4>Animal Reproduction and Reproductive Biotechnology</h4>
-      <p>How genetic gain reaches the herd: reproductive anatomy and hormones, the estrous cycle and gestation, artificial insemination and semen technology, estrus synchronisation and embryo transfer. From the materials of Hulunim Gatew Tariku (Debre Berhan University).</p>
-      <p class="cmeta">★ Self-paced · 🎓 MSc level · 🧬 Biotech focus</p>
-      <a class="btn green" href="course-animal-reproduction-biotech.html">Start the course →</a>
-    </div>
-      </div>
-    </details>
-    <div class="faorec">
-      <h4>🎓 Recommended FAO e-learning Academy courses</h4>
-      <p class="faorec-intro">Free, certified courses selected together with the FAO e-learning Academy team to complement this theme. Open access via the Academy.</p>
-      <div class="faorec-item">
-        <a href="https://elearning.fao.org/course/view.php?id=1293" target="_blank" rel="noopener"><strong>Assessment of ecosystem services in livestock agroecosystems</strong></a>
-        <p class="faorec-blurb">Explores the links between livestock production, biodiversity and ecosystem services; especially relevant to farm animal genetic resources and sustainable land management.</p>
-      </div>
-    </div>
-    <details class="sub">
-      <summary>📚 Reading list &amp; key resources</summary>
-      <div class="subbody">
-        <ul class="rlist">
-        <li><a href="https://www.fao.org/dad-is/en/" target="_blank" rel="noopener">DAD-IS, Domestic Animal Diversity Information System</a> <span class="rl-salv" title="Rescued from the ABG-Hub link collection">salvaged</span><p>FAO's global database of livestock breeds and their risk status. The starting point for any breed conservation question.</p></li>
-        <li><a href="https://dagris.info/" target="_blank" rel="noopener">DAGRIS, Domestic Animal Genetic Resources Information System</a> <span class="rl-salv" title="Rescued from the ABG-Hub link collection">salvaged</span><p>Breed-level information for African indigenous livestock, originally developed at ILRI. Directly relevant to the partner countries.</p></li>
-        <li><a href="https://www.fao.org/4/a1250e/a1250e00.htm" target="_blank" rel="noopener">The State of the World's Animal Genetic Resources</a> <span class="rl-salv" title="Rescued from the ABG-Hub link collection">salvaged</span><p>FAO's global assessment. Still the standard citation for the scale and direction of breed loss.</p></li>
-        <li><a href="https://jvanderw.une.edu.au/material.htm" target="_blank" rel="noopener">Quantitative genetics teaching material (van der Werf)</a> <span class="rl-salv" title="Rescued from the ABG-Hub link collection">salvaged</span><p>Julius van der Werf's course notes from UNE: selection theory, index construction and breeding programme design, freely available.</p></li>
-        <li><a href="https://animalbiosciences.uoguelph.ca/~lrs/" target="_blank" rel="noopener">Animal breeding course notes (Schaeffer)</a> <span class="rl-salv" title="Rescued from the ABG-Hub link collection">salvaged</span><p>Larry Schaeffer's Guelph notes on mixed models, BLUP and the animal model, written for students who have to implement them.</p></li>
-        <li><a href="https://nce.ads.uga.edu/wiki/doku.php?id=start" target="_blank" rel="noopener">BLUPF90 family of programs</a> <span class="rl-salv" title="Rescued from the ABG-Hub link collection">salvaged</span><p>Misztal's programs for genetic evaluation, including single-step genomic BLUP, with the wiki documentation.</p></li>
-        <li><a href="https://interbull.org/" target="_blank" rel="noopener">Interbull</a> <span class="rl-salv" title="Rescued from the ABG-Hub link collection">salvaged</span><p>International genetic evaluation service and the bulletins describing how national evaluations are combined.</p></li>
-        <li><a href="https://eaap.org/" target="_blank" rel="noopener">EAAP</a> <span class="rl-salv" title="Rescued from the ABG-Hub link collection">salvaged</span><p>European Federation of Animal Science: annual meeting abstracts and working-group outputs.</p></li>
-        <li><a href="https://agro.biodiver.se/" target="_blank" rel="noopener">Agricultural Biodiversity Weblog</a> <span class="rl-salv" title="Rescued from the ABG-Hub link collection">salvaged</span><p>Long-running commentary on crop and livestock genetic resources, useful for keeping current.</p></li>
-        <li><a href="https://www.cbd.int/" target="_blank" rel="noopener">Convention on Biological Diversity</a><p>The treaty framework, including the targets that national genetic-resource policy is written against.</p></li>
-        </ul>
-        <p class="rlnote">Entries marked <span class="rl-salv">salvaged</span> were rescued from the <strong>ABG-Hub</strong>, an animal breeding and genetics link collection maintained by Gabor Meszaros until it went offline. Dead links have been removed and relocated resources traced to their current addresses. All links were verified before publication; tell us if one breaks.</p>
-      </div>
-    </details>
-    <details class="sub">
-      <summary>📊 Teaching materials &amp; slides</summary>
-      <div class="subbody"><p class="soon">Lecture slide decks, regional case studies and downloadable teaching materials co-developed by the partners will be shared here under an open-access licence.</p></div>
-    </details>
-  </div>
-</details></div>
+<div class="fx kh">
+<section><div class="wrap fx-split mid" style="--a:1.1fr;--b:.9fr">
+  <div><span class="fx-kick">Free and open</span>
+  <h2 class="fx-big">Learn animal science <em>at your own pace</em>.</h2>
+  <p class="fx-sub">Self-paced courses and full lecture series from teachers at Debre Berhan University and Aarhus University, practical study paths, and certified courses from the FAO e-learning Academy.</p>
+  <label class="kh-search"><span>&#9906;</span><input id="kh-q" type="search" placeholder="Search courses and lectures, for example GWAS or BLUP"></label></div>
+  <div class="fx-nums kh-nums"><div><b>10</b><span>courses</span></div><div><b>17</b><span>lectures</span></div><div><b>7</b><span>FAO courses</span></div><div><b>40</b><span>library links</span></div></div>
 </div></section>
 
-<section class="alt"><div class="wrap">
-  <h2>Browse by partner collection</h2>
-  <p class="lead">Complete, externally authored learning resources that our collaborators have made openly available.</p>
-  <div class="grid g2" style="margin-top:18px">
-    <a class="card pcard" href="genomics-bootcamp.html" style="text-decoration:none">
-      <span class="tg">Practical skills &middot; SNP data analysis</span>
-      <h3>Genomics Boot Camp</h3>
-      <p class="byline">by Gabor Meszaros</p>
-      <p>A hands-on study path in practical SNP data analysis: PLINK, R and RStudio, genotype file formats, quality control and PCA. Nine chapters with video walkthroughs, mapped module by module onto the courses in this Hub.</p>
-      <span class="pvisit">Open the study path &#8594;</span>
-    </a>
-    <a class="card pcard" href="https://elearning.fao.org/" target="_blank" rel="noopener" style="text-decoration:none">
-      <span class="tg">Certified courses &middot; global public good</span>
-      <h3>FAO e-learning Academy</h3>
-      <p class="byline">by the Food and Agriculture Organization of the United Nations</p>
-      <p>Free of charge, always accessible and open to everyone. Over 1000 multilingual, certified courses reaching around 2 million learners worldwide, spanning agriculture, food security, animal production, natural-resource management and sustainability, all mapped to the Sustainable Development Goals. Selected courses are recommended within the themes above.</p>
-      <span class="pvisit">Visit the FAO e-learning Academy &#8594;</span>
-    </a>
-  </div>
-  <div class="btnrow" style="margin-top:20px">
-    <a class="btn" href="collaborators.html">See all collaborators &#8594;</a>
+<section class="fx-band" id="paths"><div class="wrap">
+  <span class="fx-kick">Not sure where to start? Follow a path</span>
+  <div class="kh-paths">
+    <div><h3>Animal breeding, from first principles</h3><ol class="kh-path" style="--n:6"><li><a href="course-foundations-animal-genetics.html"><b>Foundations of Animal Genetics</b><span>Inheritance and variation</span></a></li><li><a href="lec-qg-traits.html"><b>Quantitative Genetics lectures</b><span>From one locus to many</span></a></li><li><a href="course-applied-animal-breeding.html"><b>Applied Animal Breeding</b><span>Breeding values and BLUP</span></a></li><li><a href="course-breeding-genetics.html"><b>Breeding and Genetics</b><span>GBLUP in R</span></a></li><li><a href="course-genomic-selection-breeding.html"><b>Genomic selection</b><span>Designing programmes</span></a></li><li><a href="course-ai-genomics-breeding.html"><b>AI-driven variant discovery</b><span>The frontier</span></a></li></ol></div>
+    <div><h3>Genomics, data and AI</h3><ol class="kh-path" style="--n:4"><li><a href="lec-mg-dna-markers.html"><b>Molecular Genomics lectures</b><span>From SNP chip to genomic selection</span></a></li><li><a href="genomics-bootcamp.html"><b>Genomics Boot Camp</b><span>Hands-on with PLINK and R</span></a></li><li><a href="https://psoerensen.github.io/qgteach/genomics-systems-bioinfo/" target="_blank" rel="noopener"><b>Genomics, Systems Biology &amp; Bioinformatics</b><span>Multi-omics and networks</span></a></li><li><a href="course-ai-animal-breeding.html"><b>AI &amp; Computer Vision</b><span>Phenotypes from images</span></a></li></ol></div>
   </div>
 </div></section>
+
+<section id="catalogue"><div class="wrap">
+  <span class="fx-kick">Everything in the Hub</span>
+  <div class="kh-filters"><div class="kh-chips" id="kh-th"><button class="on" data-f="all">All</button><button data-f="multiomics"><i class="d multiomics"></i>Multi-omics</button><button data-f="phenomics"><i class="d phenomics"></i>Digitalization and phenomics</button><button data-f="nutrition"><i class="d nutrition"></i>Nutrition and feed systems</button><button data-f="onehealth"><i class="d onehealth"></i>One Health</button><button data-f="biodiversity"><i class="d biodiversity"></i>Biodiversity and breeding</button></div><div class="kh-chips sm" id="kh-fm"><button class="on" data-g="all">Everything</button><button data-g="course">Courses</button><button data-g="studypath">Study path</button><button data-g="fao">FAO courses</button></div></div>
+  <div class="kh-grid" id="kh-grid"><a class="kh-tile" href="course-foundations-animal-genetics.html" data-theme="biodiversity" data-fmt="course"><span class="kh-meta"><i class="d biodiversity"></i>Course · BSc / early MSc</span><h3>Foundations of Animal Genetics</h3><p>Cells and chromosomes, mitosis and meiosis, Mendelian inheritance, gene interactions and epistasis.</p><small>From the materials of Hulunim Gatew Tariku, Debre Berhan University</small></a><a class="kh-tile" href="https://psoerensen.github.io/quantitative-genetics/" target="_blank" rel="noopener" data-theme="biodiversity" data-fmt="course"><span class="kh-meta"><i class="d biodiversity"></i>Course · MSc / advanced</span><h3>Quantitative Genetics <span class="kh-ext" title="Opens another site">&#8599;</span></h3><p>Means and variances, additive and dominance components, heritability and response to selection, with R material.</p><small>Peter Sørensen, Aarhus University</small></a><a class="kh-tile" href="https://psoerensen.github.io/qgteach/quant-genetics/" target="_blank" rel="noopener" data-theme="biodiversity" data-fmt="course"><span class="kh-meta"><i class="d biodiversity"></i>Course · MSc / advanced</span><h3>Quantitative &amp; Population Genetics <span class="kh-ext" title="Opens another site">&#8599;</span></h3><p>Hardy–Weinberg, drift, selection, linkage disequilibrium, heritability and the breeder&#x27;s equation, with R tutorials.</p><small>Peter Sørensen, Aarhus University</small></a><a class="kh-tile" href="course-applied-animal-breeding.html" data-theme="biodiversity" data-fmt="course"><span class="kh-meta"><i class="d biodiversity"></i>Course · MSc</span><h3>Applied Animal Breeding</h3><p>Traits and variation, heritability and repeatability, the breeder&#x27;s equation, breeding values and BLUP, and mating systems, with worked examples.</p><small>From the materials of Hulunim Gatew Tariku, Debre Berhan University</small></a><a class="kh-tile" href="course-breeding-genetics.html" data-theme="biodiversity" data-fmt="course"><span class="kh-meta"><i class="d biodiversity"></i>Course · MSc / advanced</span><h3>Breeding and Genetics</h3><p>Heritability, breeding values (BLUP) and genomic prediction (GBLUP), with hands-on R practicals.</p><small>Peter Sørensen, Aarhus University</small></a><a class="kh-tile" href="course-genomic-selection-breeding.html" data-theme="biodiversity" data-fmt="course"><span class="kh-meta"><i class="d biodiversity"></i>Course · MSc / advanced</span><h3>Breeding programs with Genomic selection</h3><p>SNP chips, genomic breeding values, the accuracy equation, breeding programme design and managing genetic diversity.</p></a><a class="kh-tile" href="course-animal-reproduction-biotech.html" data-theme="biodiversity" data-fmt="course"><span class="kh-meta"><i class="d biodiversity"></i>Course · MSc</span><h3>Animal Reproduction and Reproductive Biotechnology</h3><p>Reproductive anatomy and hormones, the oestrous cycle, artificial insemination and semen technology, synchronisation and embryo transfer.</p><small>From the materials of Hulunim Gatew Tariku, Debre Berhan University</small></a><a class="kh-tile" href="course-ai-genomics-breeding.html" data-theme="multiomics" data-fmt="course"><span class="kh-meta"><i class="d multiomics"></i>Course · MSc / advanced</span><h3>AI-Driven Variant Discovery &amp; Genomic Prediction</h3><p>How AI finds impactful DNA variants, from sequence conservation to protein language models, and uses them in genomic prediction and genome editing.</p></a><a class="kh-tile" href="https://psoerensen.github.io/qgteach/genomics-systems-bioinfo/" target="_blank" rel="noopener" data-theme="multiomics" data-fmt="course"><span class="kh-meta"><i class="d multiomics"></i>Course · MSc / advanced</span><h3>Genomics, Systems Biology &amp; Bioinformatics <span class="kh-ext" title="Opens another site">&#8599;</span></h3><p>Sequencing and omics technologies, GWAS and fine-mapping, multi-omics and eQTL, gene networks, and high-dimensional methods in R.</p><small>Peter Sørensen, Aarhus University</small></a><a class="kh-tile" href="genomics-bootcamp.html" data-theme="multiomics" data-fmt="studypath"><span class="kh-meta"><i class="d multiomics"></i>Study path · Practical</span><h3>Genomics Boot Camp</h3><p>Hands-on SNP data analysis: PLINK, R and RStudio, file formats, quality control and PCA, in nine chapters with video walkthroughs.</p><small>Gabor Meszaros</small></a><a class="kh-tile" href="course-ai-animal-breeding.html" data-theme="phenomics" data-fmt="course"><span class="kh-meta"><i class="d phenomics"></i>Course · MSc</span><h3>AI &amp; Computer Vision in Animal Breeding</h3><p>Big data, machine learning, image processing, deep learning and high-throughput phenotyping, with two hands-on Python labs.</p></a><a class="kh-tile fao" href="https://elearning.fao.org/course/view.php?id=437" target="_blank" rel="noopener" data-theme="nutrition" data-fmt="fao"><span class="kh-meta"><i class="d nutrition"></i>FAO e-learning · free, certified</span><h3>Climate-smart livestock production <span class="kh-ext">&#8599;</span></h3><small>Nutrition and feed systems</small></a><a class="kh-tile fao" href="https://elearning.fao.org/course/view.php?id=1479" target="_blank" rel="noopener" data-theme="nutrition" data-fmt="fao"><span class="kh-meta"><i class="d nutrition"></i>FAO e-learning · free, certified</span><h3>The role of livestock in circular bioeconomy systems <span class="kh-ext">&#8599;</span></h3><small>Nutrition and feed systems</small></a><a class="kh-tile fao" href="https://elearning.fao.org/course/view.php?id=783" target="_blank" rel="noopener" data-theme="onehealth" data-fmt="fao"><span class="kh-meta"><i class="d onehealth"></i>FAO e-learning · free, certified</span><h3>Understanding antimicrobial resistance in food and agriculture <span class="kh-ext">&#8599;</span></h3><small>One Health</small></a><a class="kh-tile fao" href="https://elearning.fao.org/course/view.php?id=1131" target="_blank" rel="noopener" data-theme="onehealth" data-fmt="fao"><span class="kh-meta"><i class="d onehealth"></i>FAO e-learning · free, certified</span><h3>Raising awareness on the responsible use of antibiotics in livestock <span class="kh-ext">&#8599;</span></h3><small>One Health</small></a><a class="kh-tile fao" href="https://elearning.fao.org/course/view.php?id=1266" target="_blank" rel="noopener" data-theme="onehealth" data-fmt="fao"><span class="kh-meta"><i class="d onehealth"></i>FAO e-learning · free, certified</span><h3>FAO Progressive Management Pathway for Antimicrobial Resistance <span class="kh-ext">&#8599;</span></h3><small>One Health</small></a><a class="kh-tile fao" href="https://elearning.fao.org/course/view.php?id=902" target="_blank" rel="noopener" data-theme="onehealth" data-fmt="fao"><span class="kh-meta"><i class="d onehealth"></i>FAO e-learning · free, certified</span><h3>Introduction to Foot-and-Mouth Disease <span class="kh-ext">&#8599;</span></h3><small>One Health</small></a><a class="kh-tile fao" href="https://elearning.fao.org/course/view.php?id=1293" target="_blank" rel="noopener" data-theme="biodiversity" data-fmt="fao"><span class="kh-meta"><i class="d biodiversity"></i>FAO e-learning · free, certified</span><h3>Assessment of ecosystem services in livestock agroecosystems <span class="kh-ext">&#8599;</span></h3><small>Biodiversity and breeding</small></a></div>
+  <p class="kh-empty" id="kh-empty" hidden>Nothing matches yet. Try another theme or word.</p>
+</div></section>
+
+<section class="fx-band" id="lectures"><div class="wrap">
+  <span class="fx-kick">Lecture series</span>
+  <div class="kh-pls"><div class="kh-pl" data-theme="multiomics"><span class="kh-meta"><i class="d multiomics"></i>Lecture series · 10 lectures</span><h3>Molecular Genomics</h3><small>Adapted from Gabor Meszaros' Introduction to Genomics series, with his recording for each lecture</small><div class="kh-plrows"><a href="lec-mg-dna-markers.html" data-s="The structure of DNA and what it had to explain, genes and genomes, the omics layers, and why molecular markers work as proxies for genes."><b>1</b><span>DNA, genes, genomes and markers</span></a><a href="lec-mg-snp-chips.html" data-s="How genotypes are produced: the BeadArray, single base extension, cluster plots and calling, allele coding, chip densities and ascertainment bias."><b>2</b><span>SNP chips</span></a><a href="lec-mg-maps.html" data-s="Physical distance in base pairs against genetic distance in Morgans, the one centiMorgan per megabase rule, crossing over and the odd-number rule."><b>3</b><span>Genomic maps and recombination</span></a><a href="lec-mg-haplotypes.html" data-s="Why unphased genotypes are ambiguous, how phasing resolves them, and how low-density genotypes are imputed up to high density."><b>4</b><span>Haplotypes and imputation</span></a><a href="lec-mg-ld.html" data-s="The disequilibrium coefficient D, the scaled measure D-prime, LD as a squared correlation, decay with distance and the link to effective population size."><b>5</b><span>Linkage disequilibrium</span></a><a href="lec-mg-gwas.html" data-s="Single-marker regression, the multiple testing problem, Bonferroni and false discovery rate, and confounding by population structure."><b>6</b><span>Genome-wide association studies</span></a><a href="lec-mg-admixture.html" data-s="Estimating ancestry proportions from SNP data, validating against pedigree, and building cheap ancestry informative marker panels with F-ST."><b>7</b><span>Genomic admixture</span></a><a href="lec-mg-selection-signatures.html" data-s="Genetic hitchhiking, hard and soft sweeps, within- and between-population detection, and why demography and recombination rate mimic selection."><b>8</b><span>Selection signatures</span></a><a href="lec-mg-roh.html" data-s="Identity by descent against identity by state, F-ROH, segment length as a clock for time to common ancestor, ROH islands and homozygosity mapping."><b>9</b><span>Genomic inbreeding and runs of homozygosity</span></a><a href="lec-mg-genomic-selection.html" data-s="Why marker assisted selection failed, using all markers without significance testing, genetic gain and generation interval, GBLUP and single-step evaluation."><b>10</b><span>Genomic selection</span></a></div></div><div class="kh-pl" data-theme="biodiversity"><span class="kh-meta"><i class="d biodiversity"></i>Lecture series · 7 lectures</span><h3>Quantitative Genetics</h3><small>Detailed lectures with derivations and worked exercises, by Grum Gebreyesus</small><div class="kh-plrows"><a href="lec-qg-traits.html" data-s="Why quantitative traits need their own theory: discrete versus metric traits, the many-locus model, the Central Limit Theorem and the infinitesimal model."><b>1</b><span>Quantitative traits and distributions</span></a><a href="lec-qg-probability.html" data-s="Outcomes and events, conditional probability, distributions, expectations, variance, covariance, correlation and regression, with the full calculus of means and variances."><b>2</b><span>Probability and expectations</span></a><a href="lec-qg-one-locus.html" data-s="Hardy-Weinberg proportions, genotypic values, the average effect of an allele, breeding value and dominance deviation, and the additive and dominance variances."><b>3</b><span>The one-locus model</span></a><a href="lec-qg-relationship.html" data-s="Identity by descent, coancestry, covariance among relatives, Mendelian sampling, Wright&#x27;s path method, inbreeding depression, the A matrix and assortative mating."><b>4</b><span>Relationship and inbreeding</span></a><a href="lec-qg-drift.html" data-s="The Fisher-Wright model, a full derivation of the drift coefficient, effective population size, Wright&#x27;s F-statistics, heterosis, and balancing gain against diversity."><b>5</b><span>Random genetic drift</span></a><a href="lec-qg-selection.html" data-s="From fitness at one locus to the breeder&#x27;s equation, Fisher&#x27;s Fundamental Theorem, truncation selection, correlated response, selection experiments and hitchhiking."><b>6</b><span>Selection</span></a><a href="lec-qg-multivariate.html" data-s="The multivariate normal distribution, conditional prediction of genetic values, the two-trait model, decomposing the phenotypic correlation, and genotype-environment interaction."><b>7</b><span>Multivariate analysis</span></a></div></div></div>
+</div></section>
+
+<section id="library"><div class="wrap fx-split" style="--a:.7fr;--b:1.3fr">
+  <div><span class="fx-kick">Library</span><h2 class="fx-h">Books, tools and databases we trust</h2>
+  <p class="fx-small">Every link was checked before it went up. Entries marked <span class="rl-salv">salvaged</span> were rescued from the ABG-Hub, an animal breeding and genetics link collection kept by Gabor Meszaros until it went offline. Tell us if a link breaks.</p></div>
+  <div><div class="kh-tabs"><button data-l="multiomics" class="on">Multi-omics <em>10</em></button><button data-l="phenomics">Digitalization and phenomics <em>7</em></button><button data-l="nutrition">Nutrition and feed systems <em>6</em></button><button data-l="onehealth">One Health <em>7</em></button><button data-l="biodiversity">Biodiversity and breeding <em>10</em></button></div><ul class="kh-lib" data-l="multiomics"><li><a href="https://genomicsbootcamp.github.io/book/" target="_blank" rel="noopener">Genomics Boot Camp, the book</a><p>Gabor Meszaros' open-access companion to the practical track: SNP file handling, PLINK, quality control and population structure, worked end to end.</p></li><li><a href="https://www.youtube.com/@GenomicsBootCamp" target="_blank" rel="noopener">Genomics Boot Camp on YouTube</a><p>Video walkthroughs for every chapter of the book, plus the ten-part Introduction to Genomics theory series used in our Molecular Genomics course.</p></li><li><a href="https://www.cog-genomics.org/plink/" target="_blank" rel="noopener">PLINK 1.9</a><p>The standard toolset for whole-genome SNP analysis. Documentation doubles as a reference for file formats and quality-control conventions.</p></li><li><a href="https://darwin.eeb.uconn.edu/uncommon-ground/eeb348/" target="_blank" rel="noopener">Lecture notes in population genetics (Holsinger)</a> <span class="rl-salv">salvaged</span><p>Kent Holsinger's full course notes, from Hardy-Weinberg through coalescent theory. Open access, regularly revised, mathematically careful.</p></li><li><a href="https://cooplab.github.io/popgen-notes/" target="_blank" rel="noopener">Population genetics notes (Coop lab)</a><p>Graham Coop's open notes, strong on drift, selection and the coalescent, with the derivations written out rather than asserted.</p></li><li><a href="https://www.animalgenome.org/cgi-bin/QTLdb/index" target="_blank" rel="noopener">Animal QTLdb</a> <span class="rl-salv">salvaged</span><p>Curated database of QTL and association results across livestock species. The first place to check whether a GWAS signal has been reported before.</p></li><li><a href="https://www.ensembl.org/" target="_blank" rel="noopener">Ensembl</a><p>Genome browser and annotation for all the major livestock species. Needed for turning a genomic position into a gene.</p></li><li><a href="https://www.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">NCBI</a><p>Sequence archives, PubMed and the reference assemblies underlying most of the above.</p></li><li><a href="https://link.springer.com/journal/12711" target="_blank" rel="noopener">Genetics Selection Evolution</a> <span class="rl-salv">salvaged</span><p>Fully open-access journal, the main venue for quantitative and genomic methods in animal breeding.</p></li><li><a href="https://archive.org/details/classicpapersing00pete" target="_blank" rel="noopener">Classic papers in genetics</a> <span class="rl-salv">salvaged</span><p>Peters' anthology of the founding papers, freely readable. Useful for seeing how the arguments were originally made.</p></li></ul><ul class="kh-lib" data-l="phenomics" hidden><li><a href="https://hastie.su.domains/ElemStatLearn/" target="_blank" rel="noopener">The Elements of Statistical Learning</a> <span class="rl-salv">salvaged</span><p>Hastie, Tibshirani and Friedman, free from the authors. The reference text behind most machine-learning methods now used on phenotype data.</p></li><li><a href="https://r4ds.hadley.nz/" target="_blank" rel="noopener">R for Data Science</a><p>Free online book covering the data-wrangling and visualisation workflow that precedes any modelling.</p></li><li><a href="https://adv-r.hadley.nz/" target="_blank" rel="noopener">Advanced R</a><p>For the point where scripts become tools: functions, environments, performance and debugging.</p></li><li><a href="https://xcelab.net/rm/" target="_blank" rel="noopener">Statistical Rethinking</a><p>McElreath's course and lecture videos. A readable route into Bayesian modelling for people who learned statistics as recipes.</p></li><li><a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/" target="_blank" rel="noopener">MIT OpenCourseWare, Linear Algebra 18.06</a> <span class="rl-salv">salvaged</span><p>Strang's full lecture course. Nearly every method in genomic prediction and phenomics is linear algebra underneath.</p></li><li><a href="http://numerical.recipes/" target="_blank" rel="noopener">Numerical Recipes</a> <span class="rl-salv">salvaged</span><p>Reference for the numerical methods that sit under statistical software, useful when an algorithm misbehaves.</p></li><li><a href="https://videolectures.net/" target="_blank" rel="noopener">VideoLectures.NET</a> <span class="rl-salv">salvaged</span><p>Archive of recorded conference and summer-school lectures in machine learning and statistics.</p></li></ul><ul class="kh-lib" data-l="nutrition" hidden><li><a href="https://www.feedipedia.org/" target="_blank" rel="noopener">Feedipedia</a><p>Encyclopaedia of feed materials with composition and nutritive values, maintained by INRAE, CIRAD, AFZ and FAO. Strong coverage of tropical feeds.</p></li><li><a href="https://www.fao.org/4/x6939e/x6939e00.htm" target="_blank" rel="noopener">Tropical Feeds (FAO)</a><p>FAO's reference on feeds and feeding in tropical systems, relevant to East African production environments.</p></li><li><a href="https://www.fao.org/gleam/en/" target="_blank" rel="noopener">GLEAM, Global Livestock Environmental Assessment Model</a><p>FAO's model and data for emissions and resource use in livestock supply chains.</p></li><li><a href="https://www.fao.org/partnerships/leap/en/" target="_blank" rel="noopener">Livestock Environmental Assessment and Performance (LEAP)</a><p>Agreed methods for measuring the environmental performance of livestock systems, including feed.</p></li><li><a href="https://www.lrrd.org/" target="_blank" rel="noopener">Livestock Research for Rural Development</a><p>Open-access journal focused on smallholder and tropical systems, with a long record of East African feeding studies.</p></li><li><a href="https://cgspace.cgiar.org/" target="_blank" rel="noopener">CGSpace</a><p>CGIAR's open repository. Large volume of ILRI feed and forage research, much of it region-specific.</p></li></ul><ul class="kh-lib" data-l="onehealth" hidden><li><a href="https://www.who.int/health-topics/one-health" target="_blank" rel="noopener">WHO One Health</a><p>The framing definition and WHO's position on animal, human and environmental health as one system.</p></li><li><a href="https://www.fao.org/one-health/en" target="_blank" rel="noopener">FAO One Health</a><p>FAO's programme pages, with the agriculture and food-systems side of One Health.</p></li><li><a href="https://www.woah.org/en/home/" target="_blank" rel="noopener">WOAH, World Organisation for Animal Health</a><p>Standards, disease notification and the terrestrial animal health code.</p></li><li><a href="https://openknowledge.fao.org/handle/20.500.14283/cc2289en" target="_blank" rel="noopener">One Health Joint Plan of Action</a><p>The Quadripartite plan agreed by FAO, WHO, WOAH and UNEP. The current reference document for what One Health means operationally.</p></li><li><a href="https://www.fao.org/antimicrobial-resistance/en/" target="_blank" rel="noopener">FAO antimicrobial resistance</a><p>AMR guidance and surveillance material for the food and agriculture sector.</p></li><li><a href="https://animalhealthmetrics.org/" target="_blank" rel="noopener">Global Burden of Animal Diseases</a><p>Effort to quantify the burden of animal disease in the way GBD did for human health. Useful for prioritisation arguments.</p></li><li><a href="https://omia.org/" target="_blank" rel="noopener">Online Mendelian Inheritance in Animals</a> <span class="rl-salv">salvaged</span><p>Catalogue of inherited disorders and traits across animal species, with the causal variants where known.</p></li></ul><ul class="kh-lib" data-l="biodiversity" hidden><li><a href="https://www.fao.org/dad-is/en/" target="_blank" rel="noopener">DAD-IS, Domestic Animal Diversity Information System</a> <span class="rl-salv">salvaged</span><p>FAO's global database of livestock breeds and their risk status. The starting point for any breed conservation question.</p></li><li><a href="https://dagris.info/" target="_blank" rel="noopener">DAGRIS, Domestic Animal Genetic Resources Information System</a> <span class="rl-salv">salvaged</span><p>Breed-level information for African indigenous livestock, originally developed at ILRI. Directly relevant to the partner countries.</p></li><li><a href="https://www.fao.org/4/a1250e/a1250e00.htm" target="_blank" rel="noopener">The State of the World's Animal Genetic Resources</a> <span class="rl-salv">salvaged</span><p>FAO's global assessment. Still the standard citation for the scale and direction of breed loss.</p></li><li><a href="https://jvanderw.une.edu.au/material.htm" target="_blank" rel="noopener">Quantitative genetics teaching material (van der Werf)</a> <span class="rl-salv">salvaged</span><p>Julius van der Werf's course notes from UNE: selection theory, index construction and breeding programme design, freely available.</p></li><li><a href="https://animalbiosciences.uoguelph.ca/~lrs/" target="_blank" rel="noopener">Animal breeding course notes (Schaeffer)</a> <span class="rl-salv">salvaged</span><p>Larry Schaeffer's Guelph notes on mixed models, BLUP and the animal model, written for students who have to implement them.</p></li><li><a href="https://nce.ads.uga.edu/wiki/doku.php?id=start" target="_blank" rel="noopener">BLUPF90 family of programs</a> <span class="rl-salv">salvaged</span><p>Misztal's programs for genetic evaluation, including single-step genomic BLUP, with the wiki documentation.</p></li><li><a href="https://interbull.org/" target="_blank" rel="noopener">Interbull</a> <span class="rl-salv">salvaged</span><p>International genetic evaluation service and the bulletins describing how national evaluations are combined.</p></li><li><a href="https://eaap.org/" target="_blank" rel="noopener">EAAP</a> <span class="rl-salv">salvaged</span><p>European Federation of Animal Science: annual meeting abstracts and working-group outputs.</p></li><li><a href="https://agro.biodiver.se/" target="_blank" rel="noopener">Agricultural Biodiversity Weblog</a> <span class="rl-salv">salvaged</span><p>Long-running commentary on crop and livestock genetic resources, useful for keeping current.</p></li><li><a href="https://www.cbd.int/" target="_blank" rel="noopener">Convention on Biological Diversity</a><p>The treaty framework, including the targets that national genetic-resource policy is written against.</p></li></ul></div>
+</div></section>
+
+<section class="fx-band"><div class="wrap fx-split mid" style="--a:1fr;--b:1fr">
+  <div><span class="fx-kick">Made by the partnership</span>
+  <dl class="fx-dl" style="--dw:210px">
+    <div><dt>Debre Berhan University</dt><dd>Three courses from the materials of Hulunim Gatew Tariku</dd></div>
+    <div><dt>Aarhus University</dt><dd>Four courses by Peter Sørensen, the Quantitative Genetics lectures by Grum Gebreyesus</dd></div>
+    <div><dt>Gabor Meszaros</dt><dd>The Genomics Boot Camp and the Introduction to Genomics recordings</dd></div>
+    <div><dt>FAO e-learning Academy</dt><dd>Seven certified courses chosen with the FAO team</dd></div></dl></div>
+  <div><span class="fx-kick">Teach something that belongs here?</span>
+  <p class="fx-body">Lecture notes, slides, case studies and exercises from the partner universities are welcome, especially for nutrition and feed, One Health and phenomics. Material is reviewed by the theme co-leads and shared under an open licence.</p>
+  <div class="fx-pills"><a class="fx-pill" href="mailto:grum.gebreyesus@qgg.au.dk?subject=Knowledge%20Hub%20contribution">Share your material</a><a class="fx-pill ghost" href="collaborators.html">Our collaborators</a></div></div>
+</div></section>
+</div>
 <section class="funderstrip"><div class="wrap">
     <img src="assets/mfa.png" alt="Ministry of Foreign Affairs of Denmark">
     <img src="assets/dfc.jpg" alt="Danida Fellowship Centre">
@@ -404,4 +151,27 @@
   <span>Aarhus University · Debre Berhan University · Muni University · University of Nairobi · Jomo Kenyatta University of Agriculture and Technology</span></div>
 </div></footer>
 <script>document.querySelectorAll('nav.links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('lk').classList.remove('open')));</script>
+<script>
+(function(){
+ var th='all',fm='all',q='';
+ var tiles=[].slice.call(document.querySelectorAll('.kh-tile')),pls=[].slice.call(document.querySelectorAll('.kh-pl'));
+ function norm(s){return (s||'').toLowerCase();}
+ function apply(){
+  var shown=0;
+  tiles.forEach(function(t){var ok=(th==='all'||t.dataset.theme===th)&&(fm==='all'||t.dataset.fmt===fm)&&(!q||norm(t.textContent).indexOf(q)>-1);t.hidden=!ok;if(ok)shown++;});
+  pls.forEach(function(p){var ok=(th==='all'||p.dataset.theme===th);p.hidden=!ok;
+   [].forEach.call(p.querySelectorAll('.kh-plrows a'),function(a){a.classList.toggle('hit',!!q&&norm(a.textContent+' '+(a.dataset.s||'')).indexOf(q)>-1);});});
+  document.getElementById('kh-empty').hidden=shown>0;
+ }
+ function chips(id,attr,set){var box=document.getElementById(id);box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+  [].forEach.call(box.children,function(x){x.classList.toggle('on',x===b);});set(b.dataset[attr]);apply();});}
+ chips('kh-th','f',function(v){th=v;});chips('kh-fm','g',function(v){fm=v;});
+ var qi=document.getElementById('kh-q');qi.addEventListener('input',function(){q=norm(qi.value.trim());apply();
+  if(q){var first=document.querySelector('.kh-tile:not([hidden]), .kh-plrows a.hit');}});
+ qi.addEventListener('keydown',function(e){if(e.key==='Enter'){document.getElementById('catalogue').scrollIntoView({behavior:'smooth'});}});
+ var tabs=document.querySelector('.kh-tabs');tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+  [].forEach.call(tabs.children,function(x){x.classList.toggle('on',x===b);});
+  [].forEach.call(document.querySelectorAll('.kh-lib'),function(u){u.hidden=u.dataset.l!==b.dataset.l;});});
+})();
+</script>
 </body></html>

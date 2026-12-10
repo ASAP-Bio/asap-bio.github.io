@@ -7,83 +7,123 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/styles.css?v=61553b4319">
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "65d348fea968478387f8337eee0623a3"}'></script><!-- End Cloudflare Web Analytics -->
+<style>
+.ab{font-family:Verdana,Geneva,'DejaVu Sans',sans-serif}
+.ab h3,.ab p,.ab a{font-family:inherit}
+.ab-kick{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:bold}
+.ab-obj{padding:76px 0 56px}
+.ab-quote{font-size:36px;line-height:1.3;font-weight:bold;color:var(--greendk);margin:18px 0 22px;max-width:920px;letter-spacing:-.4px}
+.ab-quote em{font-style:normal;color:var(--green);background:linear-gradient(transparent 62%,rgba(200,150,42,.28) 62%)}
+.ab-full{font-size:14px;line-height:1.7;color:var(--grey);max-width:760px}
+.ab-two{padding:30px 0 70px}
+.ab-gantt{margin:30px 0 40px;position:relative}
+.ab-axis{position:relative;height:22px;margin-left:200px;border-bottom:1px solid var(--line)}
+.ab-axis span{position:absolute;top:0;font-size:12px;color:var(--grey);letter-spacing:1px}
+.ab-lane{display:flex;align-items:center;height:62px;border-bottom:1px solid var(--line)}
+.ab-lname{width:200px;flex:none}
+.ab-lname span{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--grey)}
+.ab-lname b{font-size:17px;color:var(--greendk)}
+.ab-track{position:relative;flex:1;height:100%;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/7 - 1px),#e6ece4 calc(100%/7 - 1px) calc(100%/7))}
+.ab-track i{position:absolute;top:17px;height:28px;border-radius:99px;display:flex;align-items:center;padding:0 14px;overflow:hidden;transform-origin:left;animation:abgrow 1.4s cubic-bezier(.3,.7,.2,1) both}
+.ab-track i em{font-style:normal;font-size:12px;font-weight:bold;color:#fff;white-space:nowrap}
+.ab-track .g{background:var(--green)}
+.ab-track .o{background:var(--gold);animation-delay:.3s}
+.ab-track .p{background:repeating-linear-gradient(45deg,#e9dcc0 0 6px,#f5eedc 6px 12px)}
+.ab-track .p em{color:#8a6a24}
+@keyframes abgrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.ab-cols{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.ab-cols>div{border-top:2px solid var(--greendk);padding-top:18px}
+.ab-cols>div:last-child{border-top-color:var(--gold)}
+.ab-cols h3{font-size:20px;color:var(--greendk);margin-bottom:10px}
+.ab-cols p{font-size:15px;line-height:1.7;color:#2b332d}
+.ab-nums{display:flex;gap:34px;margin:6px 0 4px}
+.ab-nums b{display:block;font-size:64px;line-height:.95;color:transparent;-webkit-text-stroke:2px var(--gold);letter-spacing:-2px}
+.ab-nums span{display:block;font-size:11.5px;letter-spacing:1.3px;text-transform:uppercase;color:var(--grey);margin-top:6px}
+.ab-more{display:inline-block;margin-top:18px;font-size:14px;font-weight:bold}
+.ab-more:after{content:"  \2192"}
+.ab-band{background:var(--band);padding:64px 0 50px}
+.ab-org{width:100%;max-width:1000px;display:block;margin:26px auto 0;overflow:visible}
+.ab-org .lines path{fill:none;stroke:#9DBBA3;stroke-width:1.6}
+.ab-org .lines path.thin{stroke:#C9D8C8;stroke-width:1.2}
+.ab-org .lines path.dash{stroke:var(--gold);stroke-dasharray:4 5}
+.ab-org circle{fill:#fff;stroke:var(--green);stroke-width:3}
+.ab-org .n1 circle{fill:var(--greendk);stroke:#fff;stroke-width:4}
+.ab-org .n2 circle{fill:var(--green);stroke:#fff;stroke-width:3}
+.ab-org .n3 circle{transition:.2s}
+.ab-org a:hover .n3 circle{fill:var(--gold);stroke:var(--gold)}
+.ab-org text{font-family:Verdana,Geneva,'DejaVu Sans',sans-serif}
+.ab-org .t{font-size:15px;font-weight:bold;fill:#1F4A2B}
+.ab-org .s{font-size:12px;fill:#5f6b62}
+.ab-org .n3 .t{font-size:13.5px}
+.ab-org .base{stroke:var(--gold);stroke-width:2}
+.ab-facts{padding:64px 0 60px}
+.ab-facts .wrap{display:grid;grid-template-columns:.75fr 1.25fr;gap:50px;align-items:start}
+.ab-money b{display:block;font-size:110px;line-height:.9;color:transparent;-webkit-text-stroke:2px var(--green);letter-spacing:-4px;margin-top:18px}
+.ab-money span{display:block;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--grey);margin-top:10px}
+.ab-facts dl div{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:13px 0;border-top:1px solid var(--line)}
+.ab-facts dl div:last-child{border-bottom:1px solid var(--line)}
+.ab-facts dt{font-size:12px;letter-spacing:1.3px;text-transform:uppercase;color:var(--gold);font-weight:bold;padding-top:2px}
+.ab-facts dd{font-size:15px;color:#2b332d;margin:0}
+@media(max-width:860px){
+ .ab-quote{font-size:25px}
+ .ab-axis{margin-left:0}.ab-lane{flex-wrap:wrap;height:auto;padding:10px 0}.ab-lname{width:100%;margin-bottom:6px}.ab-track{height:62px;flex-basis:100%}
+ .ab-axis span{font-size:10px}
+ .ab-cols{grid-template-columns:1fr;gap:36px}.ab-nums{gap:20px}.ab-nums b{font-size:46px}
+ .ab-org{min-width:760px}.ab-band .wrap{overflow-x:auto}
+ .ab-facts .wrap{grid-template-columns:1fr;gap:24px}.ab-money b{font-size:76px}.ab-facts dl div{grid-template-columns:1fr;gap:4px}
+}
+@media(prefers-reduced-motion:reduce){.ab-track i{animation:none}}
+</style>
 </head><body>
 <header class="nav"><div class="wrap">
   <a class="brand" href="index.html"><img src="assets/emblem.png" alt="ASAP-Bio logo">
     <span>ASAP-Bio<small>African–Danish University Partnerships</small></span></a>
   <button class="navtoggle" onclick="document.getElementById('lk').classList.toggle('open')">☰</button>
   <nav class="links" id="lk"><a href="index.html" class="">Home</a><a href="about.html" class="active">About</a><a href="partners.html" class="">Partners</a><a href="collaborators.html" class="">Collaborators</a><a href="themes.html" class="">Themes</a><a href="knowledge.html" class="">Knowledge Hub</a><a href="scholarships.html" class="">Scholarships</a><a href="erasmus.html" class="">Erasmus+</a><a href="news.html" class="">News</a><a href="faces-of-asap-bio.html" class="">Faces of ASAP-Bio</a><a href="contact.html" class="">Contact</a></nav>
-</div></header><div class="pagehdr"><div class="wrap"><h1>About ASAP-Bio</h1><p>A university partnership building human capital, institutional capacity and knowledge in Integrated Sustainable Animal Production Systems (ISAPS) across East Africa and Denmark.</p></div></div>
-<section><div class="wrap">
-  <h2>Our objective</h2>
-  <p class="lead">To contribute to sustainable livestock production, food security and biodiversity conservation in East Africa by strengthening African–Danish university partnerships that generate qualified graduates, durable institutional capacity, and relevant knowledge in ISAPS.</p>
+</div></header><div class="pagehdr"><div class="wrap"><h1>About ASAP-Bio</h1><p>A university partnership building people, institutions and knowledge in Integrated Sustainable Animal Production Systems (ISAPS) across East Africa and Denmark.</p></div></div>
+<div class="ab">
+<section class="ab-obj"><div class="wrap">
+  <div class="ab-kick">Our objective</div>
+  <p class="ab-quote">Sustainable livestock, food security and biodiversity in East Africa, built on <em>graduates, institutions and knowledge</em> that last.</p>
+  <p class="ab-full">In full: to contribute to sustainable livestock production, food security and biodiversity conservation in East Africa by strengthening African–Danish university partnerships that generate qualified graduates, durable institutional capacity, and relevant knowledge in ISAPS.</p>
 </div></section>
 
-<section class="alt"><div class="wrap">
-  <h2>How the project works</h2>
-  <p class="lead">ASAP-Bio is funded under the DANIDA Knowledge and Innovation Programme and runs on two parallel components.</p>
-  <div class="grid g2" style="margin-top:24px">
-    <div class="card"><span class="tg">Outcome 1</span><h3>Partnership</h3>
-      <p>Co-developed, cross-credited MSc course modules; staff exchanges and capacity-building workshops; a shared open-access knowledge platform; and equitable joint governance. Runs 2026–2030.</p></div>
-    <div class="card b"><span class="tg">Outcome 2</span><h3>Scholarships</h3>
-      <p>28 full-degree MSc scholarships, 25 shorter research stays, and six summer schools. Prepared in 2026, active from 2027, completing by mid-2032.</p></div>
+<section class="ab-two"><div class="wrap">
+  <div class="ab-kick">Two tracks, one partnership</div>
+  <div class="ab-gantt">
+<div class="ab-axis"><span style="left:0.00%">2026</span><span style="left:14.29%">2027</span><span style="left:28.57%">2028</span><span style="left:42.86%">2029</span><span style="left:57.14%">2030</span><span style="left:71.43%">2031</span><span style="left:85.71%">2032</span></div>
+<div class="ab-lane">
+  <div class="ab-lname"><span>Outcome 1</span><b>Partnership</b></div>
+  <div class="ab-track"><i class="g" style="left:3.57%;width:calc(71.43% - 3.57%)"><em>April 2026 to 2030</em></i></div>
+</div>
+<div class="ab-lane">
+  <div class="ab-lname"><span>Outcome 2</span><b>Scholarships</b></div>
+  <div class="ab-track"><i class="p" style="left:3.57%;width:calc(14.29% - 3.57%)"><em>prepared</em></i><i class="o" style="left:14.29%;width:calc(92.86% - 14.29%)"><em>2027 to mid-2032</em></i></div>
+</div></div>
+  <div class="ab-cols">
+    <div>
+      <h3>Partnership</h3>
+      <p>Courses built together and cross-credited between universities, staff exchanges and workshops, an open Knowledge Hub, and governance shared by all partners.</p>
+      <a class="ab-more" href="knowledge.html">The Knowledge Hub</a>
+    </div>
+    <div>
+      <h3>Scholarships</h3>
+      <div class="ab-nums"><div><b>28</b><span>full MSc degrees</span></div><div><b>25</b><span>research stays</span></div><div><b>6</b><span>summer schools</span></div></div>
+      <a class="ab-more" href="scholarships.html">Scholarships</a>
+    </div>
   </div>
 </div></section>
 
-<section><div class="wrap">
-  <h2>Implementation structure</h2>
-  <p class="lead">The partnership is run through joint governance bodies and shared academic units.</p>
-<div class="orgchart">
-    <div class="org-box org-strat" style="max-width:580px;margin:0 auto">
-      <div class="org-title">Steering Group</div>
-      <div class="org-fn">Strategic oversight and governance. One high-level representative per partner university.</div>
-    </div>
-    <div class="org-conn"></div>
-    <div class="org-row">
-      <div class="org-box">
-        <div class="org-title">Joint Academic Board</div>
-        <div class="org-fn">Academic governance and quality assurance.</div>
-      </div>
-      <div class="org-box">
-        <div class="org-title">Programme Management Group</div>
-        <div class="org-fn">Operational oversight.</div>
-      </div>
-    </div>
-    <div class="org-conn"></div>
-    <div class="org-box org-themes">
-      <div class="org-title">Five ISAPS thematic groups</div>
-      <div class="org-fn">Academic delivery: joint MSc modules, the knowledge platform and summer schools.</div>
-      <div class="org-chips">
-        <a href="themes.html#multiomics">Multi-omics</a><a href="themes.html#phenomics">Digitalization and phenomics</a><a href="themes.html#nutrition">Nutrition and feed systems</a><a href="themes.html#onehealth">One Health</a><a href="themes.html#biodiversity">Biodiversity and Breeding programs</a>
-      </div>
-    </div>
-    <div class="org-conn"></div>
-    <div class="org-row">
-      <div class="org-box">
-        <div class="org-title">Support units, Aarhus University</div>
-        <div class="org-fn">Admissions, scholarships and student services.</div>
-      </div>
-      <div class="org-box">
-        <div class="org-title">Support units, partner universities</div>
-        <div class="org-fn">Academic and administrative coordination.</div>
-      </div>
-    </div>
-  </div>
-  <p style="text-align:center;color:var(--grey);font-size:13px;margin-top:14px">ASAP-Bio implementation structure.</p>
+<section class="ab-band"><div class="wrap">
+  <div class="ab-kick">How we are organised</div>
+  <svg class="ab-org" viewBox="0 0 1000 490" role="img" aria-label="ASAP-Bio implementation structure"><g class="lines"><path d="M500,50 C500,120 300,110 300,190"/><path d="M500,50 C500,120 700,110 700,190"/><path class="dash" d="M316,190 L684,190"/><path d="M300,190 C300,280 140,260 140,350"/><path d="M300,190 C300,280 320,260 320,350"/><path d="M300,190 C300,280 500,260 500,350"/><path d="M300,190 C300,280 680,260 680,350"/><path d="M300,190 C300,280 860,260 860,350"/></g><g class="n1"><circle cx="500" cy="50" r="16"/><text class="t" x="530" y="48">Steering Group</text><text class="s" x="530" y="66">Strategy and oversight, senior leaders of the partner universities</text></g><g class="n2"><circle cx="300" cy="190" r="13"/><text class="t" x="274" y="188" text-anchor="end">Joint Academic Board</text><text class="s" x="274" y="206" text-anchor="end">Academic quality, the ten theme co-leads</text></g><g class="n2"><circle cx="700" cy="190" r="13"/><text class="t" x="726" y="188">Programme Management Group</text><text class="s" x="726" y="206">Day-to-day running, local coordinators</text></g><a href="themes.html#multiomics"><g class="n3"><circle cx="140" cy="350" r="10"/><text class="t" x="140" y="386" text-anchor="middle">Multi-omics</text></g></a><a href="themes.html#phenomics"><g class="n3"><circle cx="320" cy="350" r="10"/><text class="t" x="320" y="386" text-anchor="middle">Digitalization</text></g></a><a href="themes.html#nutrition"><g class="n3"><circle cx="500" cy="350" r="10"/><text class="t" x="500" y="386" text-anchor="middle">Nutrition</text></g></a><a href="themes.html#onehealth"><g class="n3"><circle cx="680" cy="350" r="10"/><text class="t" x="680" y="386" text-anchor="middle">One Health</text></g></a><a href="themes.html#biodiversity"><g class="n3"><circle cx="860" cy="350" r="10"/><text class="t" x="860" y="386" text-anchor="middle">Biodiversity</text></g></a><line class="base" x1="60" y1="450" x2="940" y2="450"/><text class="s" x="500" y="478" text-anchor="middle">Supported by admissions, international and administrative offices at Aarhus University and every partner university</text></svg>
 </div></section>
 
-<section class="alt"><div class="wrap">
-  <h2>Facts &amp; figures</h2>
-  <table class="t"><tr><th>Item</th><th>Detail</th></tr>
-    <tr><td>Programme</td><td>DANIDA Knowledge and Innovation Programme (KIP) 2025</td></tr>
-    <tr><td>Managed by</td><td>Danida Fellowship Centre (DFC), Ministry of Foreign Affairs of Denmark</td></tr>
-    <tr><td>Contracting institution</td><td>Aarhus University, Faculty of Technical Sciences</td></tr>
-    <tr><td>Total grant</td><td>DKK 35,928,800</td></tr>
-    <tr><td>Partnership period</td><td>2026 – 2030 (Outcome 1)</td></tr>
-    <tr><td>Scholarship period</td><td>2027 – June 2032 (Outcome 2; prepared in 2026)</td></tr>
-    <tr><td>Countries</td><td>Denmark, Ethiopia, Uganda, Kenya</td></tr>
-  </table>
+<section class="ab-facts"><div class="wrap">
+  <div class="ab-money"><div class="ab-kick">Facts and figures</div><b>35.9</b><span>million DKK in total</span></div>
+  <dl><div><dt>Programme</dt><dd>DANIDA Knowledge and Innovation Programme (KIP) 2025</dd></div><div><dt>Managed by</dt><dd>Danida Fellowship Centre, Ministry of Foreign Affairs of Denmark</dd></div><div><dt>Contracting institution</dt><dd>Aarhus University, Faculty of Technical Sciences</dd></div><div><dt>Partnership</dt><dd>2026 to 2030</dd></div><div><dt>Scholarships</dt><dd>2027 to June 2032, prepared in 2026</dd></div><div><dt>Countries</dt><dd>Denmark, Ethiopia, Kenya, Uganda</dd></div></dl>
 </div></section>
+</div>
 <section class="funderstrip"><div class="wrap">
     <img src="assets/mfa.png" alt="Ministry of Foreign Affairs of Denmark">
     <img src="assets/dfc.jpg" alt="Danida Fellowship Centre">
