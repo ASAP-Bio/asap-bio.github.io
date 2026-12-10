@@ -7,13 +7,38 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/styles.css?v=61553b4319">
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "65d348fea968478387f8337eee0623a3"}'></script><!-- End Cloudflare Web Analytics -->
+<style>
+.nlhdr{position:relative;overflow:hidden}
+.nlhdr::before,.nlhdr::after{content:"";position:absolute;border-radius:50%;filter:blur(40px);pointer-events:none}
+.nlhdr::before{width:340px;height:340px;right:6%;top:-120px;background:rgba(46,107,62,.28)}
+.nlhdr::after{width:260px;height:260px;right:24%;bottom:-150px;background:rgba(200,150,42,.22)}
+.nlwrap{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:40px}
+.nlintro{flex:1 1 auto}
+.nlglass{flex:0 0 360px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
+  border:1px solid rgba(255,255,255,.75);border-radius:18px;padding:20px 22px;box-shadow:0 10px 30px rgba(31,74,43,.12)}
+.nlglass .nltag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--green);
+  background:rgba(46,107,62,.10);border-radius:20px;padding:3px 10px}
+.nlglass h3{font-size:19px;margin:10px 0 6px}
+.pagehdr .nlglass p{font-size:14.5px;line-height:1.55;margin:0 0 14px;color:var(--grey);max-width:none}
+.nlbtn{display:inline-block;background:rgba(46,107,62,.92);color:#fff;font-weight:700;font-size:15px;padding:9px 20px;border-radius:999px;transition:.15s}
+.nlbtn:hover{background:var(--greendk);color:#fff;text-decoration:none;transform:translateY(-1px)}
+@media(max-width:860px){.nlwrap{flex-direction:column;align-items:stretch;gap:22px}.nlglass{flex-basis:auto}}
+</style>
 </head><body>
 <header class="nav"><div class="wrap">
   <a class="brand" href="index.html"><img src="assets/emblem.png" alt="ASAP-Bio logo">
     <span>ASAP-Bio<small>African–Danish University Partnerships</small></span></a>
   <button class="navtoggle" onclick="document.getElementById('lk').classList.toggle('open')">☰</button>
   <nav class="links" id="lk"><a href="index.html" class="">Home</a><a href="about.html" class="">About</a><a href="partners.html" class="">Partners</a><a href="collaborators.html" class="">Collaborators</a><a href="themes.html" class="">Themes</a><a href="knowledge.html" class="">Knowledge Hub</a><a href="scholarships.html" class="">Scholarships</a><a href="erasmus.html" class="">Erasmus+</a><a href="news.html" class="">News</a><a href="faces-of-asap-bio.html" class="">Faces of ASAP-Bio</a><a href="contact.html" class="active">Contact</a></nav>
-</div></header><div class="pagehdr"><div class="wrap"><h1>Contact</h1><p>Reach the ASAP-Bio coordination team at Aarhus University, or the local coordinator at each partner university.</p></div></div>
+</div></header><div class="pagehdr nlhdr"><div class="wrap nlwrap">
+  <div class="nlintro"><h1>Contact</h1><p>Reach the ASAP-Bio coordination team at Aarhus University, or the local coordinator at each partner university.</p></div>
+  <aside class="nlglass" id="newsletter">
+    <div class="nltag"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 6h18v12H3z M3 7l9 6 9-6"/></svg>Monthly newsletter</div>
+    <h3>Subscribe to the ASAP-Bio monthly newsletter</h3>
+    <p>News from the partnership, scholarship calls, summer schools and new Knowledge Hub material, once a month. Open to everyone.</p>
+    <a class="nlbtn" href="https://qgg.au.dk/forskning/projekter/aktuelle-projekter/asap-bio/newsl" target="_blank" rel="noopener">Subscribe &#8594;</a>
+  </aside>
+</div></div>
 <section><div class="wrap">
   <div class="grid g2">
     <a class="card pcard" href="https://qgg.au.dk/forskning/projekter/aktuelle-projekter/asap-bio" target="_blank" rel="noopener"><h3>Coordination office</h3>
@@ -24,10 +49,6 @@
       <p>For questions about the full-degree MSc scholarships, research stays or summer schools, contact the coordination team. Calls for applications are announced on the <a href="news.html">News</a> page and circulated through all partner universities and national animal-production networks.</p></div>
   </div>
 
-  <div class="card" id="newsletter" style="margin-top:22px;border-left:5px solid var(--green)"><h3>Subscribe to the ASAP-Bio monthly newsletter</h3>
-    <p>Once a month we share what is happening across the partnership: progress in the thematic groups, scholarship calls and summer schools, conferences we co-organise, new material on the Knowledge Hub, and funding opportunities for students and staff.</p>
-    <p style="margin-top:10px">The newsletter is open to everyone, inside or outside the partnership. From January 2027 it goes only to those who have signed up, so please subscribe even if you have received it before.</p>
-    <p style="margin-top:14px"><a class="btn green" href="https://qgg.au.dk/forskning/projekter/aktuelle-projekter/asap-bio/newsl" target="_blank" rel="noopener">Subscribe to the newsletter &#8594;</a></p></div>
 
   <h2 style="margin-top:42px">Coordinators</h2>
   <div class="grid g2" style="margin-top:18px">
